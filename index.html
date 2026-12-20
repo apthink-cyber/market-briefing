@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매일 시황 브리핑</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --green: #15803D;
+    --green-soft: rgba(21, 128, 61, 0.10);
+    --amber: #B45309;
+    --amber-soft: rgba(180, 83, 9, 0.10);
+    --red: #B91C1C;
+    --red-soft: rgba(185, 28, 28, 0.10);
+    --link: #1D4ED8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #4ADE80;
+      --green-soft: rgba(74, 222, 128, 0.14);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #F87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --link: #93C5FD;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding: 12px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px;
+  }
+
+  /* Header & Date Nav */
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .title-block h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .title-sub {
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: var(--quiet);
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .pill-btn:active { transform: scale(.97); }
+  .pill-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .date-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-btn {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .nav-btn:active { transform: scale(.97); }
+  .nav-btn:disabled { opacity: 0.32; cursor: default; }
+
+  .date-select {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+    cursor: pointer;
+  }
+  .date-select:focus,
+  .memo-input:focus {
+    outline: 2px solid var(--key);
+    outline-offset: -2px;
+  }
+
+  /* Metrics strip */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+  @media (min-width: 560px) {
+    .metrics-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .metric-tile {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 3px;
+  }
+  .metric-val {
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* Channel Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 560px) {
+    .tabs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 16px;
+    min-height: 52px;
+    padding: 10px 12px;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: transform 120ms ease-out;
+  }
+  .tab-btn:active { transform: scale(.97); }
+  .tab-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .tab-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .tab-desc {
+    font-size: 11.5px;
+    color: var(--quiet);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tab-btn.active .tab-desc {
+    color: var(--on-key);
+    opacity: 0.78;
+  }
+  .tab-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--faint);
+    flex: 0 0 auto;
+  }
+  .tab-dot.read {
+    background: var(--green);
+  }
+  .tab-btn.active .tab-dot.read {
+    background: var(--green);
+  }
+
+  /* Markdown Reader */
+  .doc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .doc-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .read-toggle {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: transform 120ms ease-out;
+  }
+  .read-toggle:active { transform: scale(.97); }
+  .read-toggle.done {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .md-body {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .md-body h1 {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .md-body h2 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 22px 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .md-body h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 16px 0 6px;
+  }
+  .md-body p {
+    margin: 8px 0;
+  }
+  .md-body blockquote {
+    margin: 10px 0;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .md-body hr {
+    border: 0;
+    height: 12px;
+    margin: 6px 0;
+  }
+  .md-body ul, .md-body ol {
+    margin: 8px 0;
+    padding-left: 20px;
+  }
+  .md-body li {
+    margin: 5px 0;
+  }
+  .md-body code {
+    background: var(--fill);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .md-body a {
+    color: var(--link);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .md-body a:hover { text-decoration: underline; }
+
+  .md-body pre {
+    margin: 10px 0;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .md-body pre code {
+    background: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  /* Early archive briefings use ```callout blocks */
+  .md-body .callout {
+    margin: 10px 0;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--fill);
+    border-left: 3px solid var(--key);
+  }
+  .callout-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    margin-bottom: 4px;
+    letter-spacing: 0.01em;
+  }
+  .callout-text {
+    font-size: 13.5px;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+    border-radius: 12px;
+    background: var(--fill);
+    padding: 6px 10px;
+  }
+  .md-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .md-body th {
+    text-align: left;
+    font-weight: 700;
+    color: var(--quiet);
+    padding: 8px 8px 6px;
+    white-space: nowrap;
+  }
+  .md-body td {
+    padding: 7px 8px;
+    vertical-align: top;
+  }
+  .fence-table-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 8px 2px;
+  }
+  .fence-table-title {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .fence-table-aside {
+    font-size: 11.5px;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+
+  /* Memo Card */
+  .memo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .memo-head strong {
+    font-size: 14.5px;
+  }
+  .memo-status {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .memo-row {
+    display: flex;
+    gap: 8px;
+  }
+  .memo-input {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 14px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .save-btn {
+    appearance: none;
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 0 16px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out;
+  }
+  .save-btn:active { transform: scale(.97); }
+
+  .empty {
+    padding: 28px 12px;
+    text-align: center;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <div class="top-row">
+      <div class="title-block">
+        <h1>매일 시황 브리핑</h1>
+        <div class="title-sub" id="subInfo">불러오는 중...</div>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn" id="bookmarkBtn" type="button">중요 표시</button>
+      </div>
+    </div>
+
+    <div class="date-bar">
+      <button class="nav-btn" id="prevDayBtn" type="button" aria-label="이전 날짜">&lt;</button>
+      <select class="date-select" id="dateSelect" aria-label="브리핑 날짜 선택"></select>
+      <button class="nav-btn" id="nextDayBtn" type="button" aria-label="다음 날짜">&gt;</button>
+    </div>
+
+    <div class="metrics-grid" id="metricsGrid"></div>
+  </section>
+
+  <nav class="tabs" id="channelTabs" aria-label="시황 채널"></nav>
+
+  <section class="card">
+    <div class="doc-head">
+      <span class="doc-badge" id="docBadge">자체 검증</span>
+      <button class="read-toggle" id="readToggleBtn" type="button">읽음으로 표시</button>
+    </div>
+    <div class="md-body" id="mdBody">
+      <div class="empty">브리핑을 불러오고 있어요.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="memo-head">
+      <strong>오늘 시황 한 줄 메모</strong>
+      <span class="memo-status" id="memoStatus"></span>
+    </div>
+    <div class="memo-row">
+      <input class="memo-input" id="memoInput" type="text" placeholder="오늘 판단이나 액션 포인트를 남겨두세요">
+      <button class="save-btn" id="saveMemoBtn" type="button">저장</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const esc = (s) => String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+  const ANCHOR_ATTRS = 'target="_blank" rel="noopener noreferrer"';
+
+  function formatLabelHtml(label) {
+    return label
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+
+  function inlineMd(text) {
+    let out = esc(text);
+    const tokens = [];
+    const TOKEN_A = "\uE000";
+    const TOKEN_B = "\uE001";
+    const stash = (html) => {
+      tokens.push(html);
+      return `${TOKEN_A}${tokens.length - 1}${TOKEN_B}`;
+    };
+
+    // 1) inline code spans are kept verbatim (never autolinked / emphasized)
+    out = out.replace(/`([^`]+)`/g, (m, code) => stash(`<code>${code}</code>`));
+
+    // 2) markdown links [label](https://...)  -> new tab
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, label, url) =>
+      stash(`<a href="${url}" ${ANCHOR_ATTRS}>${formatLabelHtml(label)}</a>`)
+    );
+
+    // 3) bare URLs in older briefings (e.g. "원문: https://...") -> new tab
+    out = out.replace(/https?:\/\/[^\s<]+/g, (url) => {
+      let trail = "";
+      let u = url;
+      const tailRe = /(&quot;|&lt;|&gt;|[.,;:!?])$/;
+      let tm;
+      while ((tm = u.match(tailRe))) { trail = tm[1] + trail; u = u.slice(0, -tm[1].length); }
+      while (u.endsWith(")") && (u.match(/\)/g) || []).length > (u.match(/\(/g) || []).length) {
+        trail = ")" + trail; u = u.slice(0, -1);
+      }
+      if (!u) return trail;
+      return stash(`<a href="${u}" ${ANCHOR_ATTRS}>${u}</a>`) + trail;
+    });
+
+    // 4) emphasis
+    out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+    // 5) restore stashed anchors / code spans
+    out = out.replace(/\uE000(\d+)\uE001/g, (m, idx) => tokens[Number(idx)]);
+    return out;
+  }
+
+  function parseJsonLoose(s) {
+    try { return JSON.parse(s); } catch (e) { return null; }
+  }
+
+  function unquote(v) {
+    const t = String(v == null ? "" : v).trim();
+    if (t.length >= 2 && t.startsWith('"') && t.endsWith('"')) {
+      const p = parseJsonLoose(t);
+      if (typeof p === "string") return p;
+      return t.slice(1, -1);
+    }
+    if (t.length >= 2 && t.startsWith("'") && t.endsWith("'")) return t.slice(1, -1);
+    return t;
+  }
+
+  function renderFenceTable(body) {
+    let title = "", aside = "", headers = null;
+    const rows = [];
+    body.forEach((raw) => {
+      const s = raw.trim();
+      if (s.startsWith("- [")) {
+        const arr = parseJsonLoose(s.slice(2));
+        if (Array.isArray(arr)) rows.push(arr.map(String));
+        return;
+      }
+      const kv = s.match(/^([A-Za-z_]+):\s*(.*)$/);
+      if (!kv) return;
+      if (kv[1] === "title") title = unquote(kv[2]);
+      else if (kv[1] === "aside") aside = unquote(kv[2]);
+      else if (kv[1] === "headers") {
+        const h = parseJsonLoose(kv[2]);
+        if (Array.isArray(h)) headers = h.map(String);
+      }
+    });
+    if (!headers) headers = rows.length ? rows[0].map(() => "") : [];
+    let t = '<div class="table-wrap">';
+    if (title || aside) {
+      t += '<div class="fence-table-head">';
+      t += `<span class="fence-table-title">${esc(title)}</span>`;
+      if (aside) t += `<span class="fence-table-aside">${esc(aside)}</span>`;
+      t += "</div>";
+    }
+    t += "<table>";
+    if (headers.length) {
+      t += "<thead><tr>" + headers.map(h => `<th>${inlineMd(h)}</th>`).join("") + "</tr></thead>";
+    }
+    t += "<tbody>";
+    rows.forEach(r => {
+      t += "<tr>";
+      headers.forEach((_, idx) => { t += `<td>${inlineMd(r[idx] == null ? "" : r[idx])}</td>`; });
+      t += "</tr>";
+    });
+    t += "</tbody></table></div>";
+    return t;
+  }
+
+  function renderCallout(body) {
+    let text = "", label = "";
+    body.forEach((raw) => {
+      const kv = raw.trim().match(/^([A-Za-z_]+):\s*(.*)$/);
+      if (!kv) return;
+      if (kv[1] === "text") text = unquote(kv[2]);
+      else if (kv[1] === "label") label = unquote(kv[2]);
+    });
+    return `<div class="callout">${label ? `<div class="callout-label">${esc(label)}</div>` : ""}<div class="callout-text">${inlineMd(text)}</div></div>`;
+  }
+
+  function renderMarkdown(md) {
+    if (!md || !md.trim()) {
+      return '<div class="empty">이 날짜의 해당 브리핑 파일이 아직 없어요.</div>';
+    }
+    const lines = md.replace(/\r\n/g, "\n").split("\n");
+    const html = [];
+    let i = 0;
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      if (!trimmed) { i++; continue; }
+
+      // fenced blocks: ```callout / ```table (early self-verified briefings) / plain code
+      if (trimmed.startsWith("```")) {
+        const lang = trimmed.slice(3).trim().toLowerCase();
+        const body = [];
+        i++;
+        while (i < lines.length && !lines[i].trim().startsWith("```")) {
+          body.push(lines[i]);
+          i++;
+        }
+        if (i < lines.length) i++; // closing fence
+        if (lang === "table") html.push(renderFenceTable(body));
+        else if (lang === "callout") html.push(renderCallout(body));
+        else html.push(`<pre><code>${esc(body.join("\n"))}</code></pre>`);
+        continue;
+      }
+
+      if (/^---+$/.test(trimmed)) { html.push("<hr>"); i++; continue; }
+
+      const hm = trimmed.match(/^(#{1,4})\s+(.*)$/);
+      if (hm) {
+        const lvl = hm[1].length;
+        html.push(`<h${lvl}>${inlineMd(hm[2])}</h${lvl}>`);
+        i++;
+        continue;
+      }
+
+      if (trimmed.startsWith(">")) {
+        const bq = [];
+        while (i < lines.length && lines[i].trim().startsWith(">")) {
+          bq.push(inlineMd(lines[i].trim().replace(/^>\s?/, "")));
+          i++;
+        }
+        html.push(`<blockquote>${bq.join("<br>")}</blockquote>`);
+        continue;
+      }
+
+      if (trimmed.startsWith("|") && i + 1 < lines.length && /^\|[\s:|-]+\|/.test(lines[i + 1].trim())) {
+        const parseRow = (r) => r.trim().replace(/\|$/, "").replace(/^\|/, "").split("|").map(c => c.trim());
+        const headers = parseRow(lines[i]);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim().startsWith("|")) {
+          rows.push(parseRow(lines[i]));
+          i++;
+        }
+        let t = '<div class="table-wrap"><table><thead><tr>';
+        headers.forEach(h => { t += `<th>${inlineMd(h)}</th>`; });
+        t += "</tr></thead><tbody>";
+        rows.forEach(r => {
+          t += "<tr>";
+          headers.forEach((_, idx) => { t += `<td>${inlineMd(r[idx] || "")}</td>`; });
+          t += "</tr>";
+        });
+        t += "</tbody></table></div>";
+        html.push(t);
+        continue;
+      }
+
+      if (/^[-*]\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+          items.push(`<li>${inlineMd(lines[i].trim().replace(/^[-*]\s+/, ""))}</li>`);
+          i++;
+        }
+        html.push(`<ul>${items.join("")}</ul>`);
+        continue;
+      }
+
+      if (/^\d+\.\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+          items.push(`<li>${inlineMd(lines[i].trim().replace(/^\d+\.\s+/, ""))}</li>`);
+          i++;
+        }
+        html.push(`<ol>${items.join("")}</ol>`);
+        continue;
+      }
+
+      const para = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^(#{1,4}\s|>|```|---+$|\||[-*]\s+|\d+\.\s+)/.test(lines[i].trim())
+      ) {
+        para.push(inlineMd(lines[i].trim()));
+        i++;
+      }
+      html.push(`<p>${para.join("<br>")}</p>`);
+    }
+    return html.join("\n");
+  }
+
+  // ------------------------------------------------------------------
+  // State: localStorage (읽음 · 중요/북마크 · 날짜별 한 줄 메모)
+  // ------------------------------------------------------------------
+  const STATE_KEY = "market_briefing_state_v1";
+
+  function loadState() {
+    try {
+      const raw = window.localStorage.getItem(STATE_KEY);
+      if (!raw) return { days: {} };
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.days && typeof parsed.days === "object") {
+        return { days: parsed.days };
+      }
+    } catch (e) {}
+    return { days: {} };
+  }
+
+  function persistState() {
+    try {
+      window.localStorage.setItem(STATE_KEY, JSON.stringify(appData.state));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  let appData = { channels: [], dates: [], current: null, days: {}, state: { days: {} } };
+  let activeKey = "self";
+  let stateSaveWarned = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  function getDayState(dateStr) {
+    const days = (appData.state && appData.state.days) || {};
+    const s = days[dateStr];
+    if (s && typeof s === "object") {
+      return {
+        read: Array.isArray(s.read) ? s.read : [],
+        bookmark: !!s.bookmark,
+        note: typeof s.note === "string" ? s.note : ""
+      };
+    }
+    return { read: [], bookmark: false, note: "" };
+  }
+
+  function setDayState(dateStr, next) {
+    if (!appData.state) appData.state = { days: {} };
+    if (!appData.state.days) appData.state.days = {};
+    appData.state.days[dateStr] = next;
+  }
+
+  function saveDayState(dateStr, patch) {
+    const cur = getDayState(dateStr);
+    const merged = { ...cur, ...patch };
+    setDayState(dateStr, merged);
+    const ok = persistState();
+    if (!ok && !stateSaveWarned) {
+      stateSaveWarned = true;
+      $("memoStatus").textContent = "이 브라우저에 저장할 수 없어요";
+    }
+    return merged;
+  }
+
+  function formatDateOption(d) {
+    const dt = new Date(d.date + "T00:00:00");
+    const days = ["일", "월", "화", "수", "목", "금", "토"];
+    const w = isNaN(dt.getTime()) ? "" : ` (${days[dt.getDay()]})`;
+    const ds = getDayState(d.date);
+    const mark = ds.bookmark ? "★ " : "";
+    return `${mark}${d.date}${w} · ${d.count}종`;
+  }
+
+  function renderAll() {
+    const cur = appData.current;
+    const dates = appData.dates || [];
+    if (!cur || !dates.length) {
+      $("subInfo").textContent = "아직 저장된 시황 브리핑이 없어요.";
+      $("mdBody").innerHTML = '<div class="empty">새벽 03:30 브리핑이 생성되면 여기에 자동으로 나타나요.</div>';
+      return;
+    }
+
+    const ds = getDayState(cur.date);
+    const readCount = (ds.read || []).length;
+    $("subInfo").textContent = `총 ${dates.length}일 보관 · 오늘 ${readCount}/4 읽음`;
+
+    const bmBtn = $("bookmarkBtn");
+    bmBtn.classList.toggle("active", !!ds.bookmark);
+    bmBtn.textContent = ds.bookmark ? "★ 중요" : "중요 표시";
+
+    const sel = $("dateSelect");
+    sel.innerHTML = dates.map(d =>
+      `<option value="${d.date}" ${d.date === cur.date ? "selected" : ""}>${esc(formatDateOption(d))}</option>`
+    ).join("");
+
+    const idx = dates.findIndex(d => d.date === cur.date);
+    $("prevDayBtn").disabled = idx < 0 || idx >= dates.length - 1;
+    $("nextDayBtn").disabled = idx <= 0;
+
+    const metrics = cur.metrics || [];
+    const mg = $("metricsGrid");
+    if (metrics.length) {
+      mg.style.display = "grid";
+      mg.innerHTML = metrics.map(m =>
+        `<div class="metric-tile"><div class="metric-label">${esc(m.label)}</div><div class="metric-val">${esc(m.value)}</div></div>`
+      ).join("");
+    } else {
+      mg.style.display = "none";
+      mg.innerHTML = "";
+    }
+
+    const channels = appData.channels || [];
+    $("channelTabs").innerHTML = channels.map(ch => {
+      const isRead = (ds.read || []).includes(ch.key);
+      const isActive = ch.key === activeKey;
+      return `<button class="tab-btn ${isActive ? "active" : ""}" data-key="${ch.key}" type="button">
+        <div class="tab-top"><span>${esc(ch.label)}</span><span class="tab-dot ${isRead ? "read" : ""}"></span></div>
+        <div class="tab-desc">${esc(ch.desc)}</div>
+      </button>`;
+    }).join("");
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeKey = btn.dataset.key;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.key === activeKey));
+        renderDoc();
+      });
+    });
+
+    $("memoInput").value = ds.note || "";
+    $("memoStatus").textContent = "";
+    renderDoc();
+  }
+
+  function renderDoc() {
+    const cur = appData.current;
+    if (!cur) return;
+    const ch = (appData.channels || []).find(c => c.key === activeKey) || { label: activeKey };
+    $("docBadge").textContent = `${cur.date} · ${ch.label}`;
+
+    const ds = getDayState(cur.date);
+    const isRead = (ds.read || []).includes(activeKey);
+    const rBtn = $("readToggleBtn");
+    rBtn.classList.toggle("done", isRead);
+    rBtn.textContent = isRead ? "✓ 읽음 완료" : "읽음으로 표시";
+
+    const md = (cur.docs && cur.docs[activeKey]) || "";
+    $("mdBody").innerHTML = renderMarkdown(md);
+  }
+
+  function selectDate(dateStr) {
+    const day = appData.days && appData.days[dateStr];
+    if (day) {
+      appData.current = day;
+      renderAll();
+    }
+  }
+
+  $("dateSelect").addEventListener("change", (e) => selectDate(e.target.value));
+  $("prevDayBtn").addEventListener("click", () => {
+    const dates = appData.dates || [];
+    if (!appData.current) return;
+    const idx = dates.findIndex(d => d.date === appData.current.date);
+    if (idx >= 0 && idx < dates.length - 1) selectDate(dates[idx + 1].date);
+  });
+  $("nextDayBtn").addEventListener("click", () => {
+    const dates = appData.dates || [];
+    if (!appData.current) return;
+    const idx = dates.findIndex(d => d.date === appData.current.date);
+    if (idx > 0) selectDate(dates[idx - 1].date);
+  });
+
+  $("bookmarkBtn").addEventListener("click", () => {
+    if (!appData.current) return;
+    const d = appData.current.date;
+    const ds = getDayState(d);
+    saveDayState(d, { bookmark: !ds.bookmark });
+    renderAll();
+  });
+
+  $("readToggleBtn").addEventListener("click", () => {
+    if (!appData.current) return;
+    const d = appData.current.date;
+    const ds = getDayState(d);
+    const set = new Set(ds.read || []);
+    if (set.has(activeKey)) set.delete(activeKey);
+    else set.add(activeKey);
+    saveDayState(d, { read: Array.from(set) });
+    renderAll();
+  });
+
+  $("saveMemoBtn").addEventListener("click", () => {
+    if (!appData.current) return;
+    const d = appData.current.date;
+    const val = $("memoInput").value.trim();
+    saveDayState(d, { note: val });
+    $("memoStatus").textContent = "저장됨";
+    setTimeout(() => { $("memoStatus").textContent = ""; }, 1800);
+  });
+
+  async function init() {
+    appData.state = loadState();
+    try {
+      const res = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      appData.channels = data.channels || [];
+      appData.dates = data.dates || [];
+      appData.days = data.days || {};
+      appData.current = (data.current && appData.days[data.current.date]) || data.current || null;
+      if (!appData.current && appData.dates.length) {
+        appData.current = appData.days[appData.dates[0].date] || null;
+      }
+      renderAll();
+    } catch (e) {
+      $("subInfo").textContent = "불러오기 실패";
+      $("mdBody").innerHTML = '<div class="empty">브리핑 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>';
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
