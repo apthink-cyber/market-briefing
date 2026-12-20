@@ -200,8 +200,19 @@
   }
   @media (min-width: 560px) {
     .tabs {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
+  }
+  .tab-btn.tab-wide { grid-column: 1 / -1; }
+  @media (min-width: 560px) {
+    .tab-btn.tab-wide { grid-column: auto; }
+    .tab-btn.tab-wide .tab-top { font-size: 12.5px; }
+  }
+  .tab-top > span:first-child {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .tab-btn {
     appearance: none;
@@ -489,6 +500,476 @@
     color: var(--quiet);
     font-size: 14px;
   }
+
+  /* ------------------------------------------------------------ Checklist · If-Then tab */
+  .cl-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .cl-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .cl-sub {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+  .cl-date {
+    font-size: 12.5px;
+    font-weight: 700;
+    background: var(--fill);
+    border-radius: 999px;
+    padding: 5px 10px;
+    white-space: nowrap;
+    color: var(--quiet);
+    flex: 0 0 auto;
+  }
+  .cl-hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 560px) {
+    .cl-hero { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .cl-hero-cell {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .cl-hero-label {
+    font-size: 11.5px;
+    color: var(--quiet);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cl-hero-val {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cl-hero-sub {
+    font-size: 11px;
+    color: var(--quiet);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cl-hero-val.tone-down, .cl-hero-sub.tone-down { color: var(--red); }
+  .cl-hero-val.tone-warn, .cl-hero-sub.tone-warn,
+  .cl-hero-val.tone-danger, .cl-hero-sub.tone-danger { color: var(--amber); }
+  .cl-hero-val.tone-up, .cl-hero-sub.tone-up { color: var(--green); }
+
+  .cl-subtabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 12px;
+  }
+  .cl-subtab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    border-radius: 11px;
+    min-height: 42px;
+    padding: 6px 4px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cl-subtab span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .cl-subtab.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .cl-subtab.active span { color: var(--on-key); opacity: 0.78; }
+
+  .cl-gauge-wrap {
+    display: grid;
+    grid-template-columns: 116px 1fr;
+    gap: 12px;
+    align-items: center;
+    background: var(--fill);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .cl-gauge { position: relative; width: 116px; height: 74px; }
+  .cl-gauge svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .cl-gauge-face {
+    position: absolute;
+    left: 0; right: 0; bottom: -2px;
+    text-align: center;
+    line-height: 1;
+  }
+  .cl-gauge-face b { font-size: 23px; letter-spacing: -0.04em; }
+  .cl-gauge-face i { font-style: normal; font-size: 11px; color: var(--quiet); margin-left: 1px; }
+  .cl-gauge-side { min-width: 0; }
+  .cl-gauge-title { font-size: 11.5px; font-weight: 700; color: var(--quiet); letter-spacing: 0.04em; }
+  .cl-gauge-count { font-size: 16px; font-weight: 700; margin: 1px 0 5px; }
+  .cl-gauge-count span { color: var(--faint); font-weight: 500; font-size: 12.5px; }
+  .cl-gauge-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .cl-pill {
+    font-size: 11px;
+    border: 1px solid var(--faint);
+    border-radius: 999px;
+    padding: 1px 7px;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .cl-pill b { color: var(--text); font-weight: 700; margin-left: 4px; }
+  .cl-gauge-hint { font-size: 10.5px; color: var(--faint); margin-top: 6px; line-height: 1.4; }
+
+  .cl-group {
+    background: var(--fill);
+    border-radius: 16px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .cl-group-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .cl-group-idx {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--on-key);
+    background: var(--key);
+    border-radius: 5px;
+    padding: 1px 5px;
+    flex: 0 0 auto;
+  }
+  .cl-group-name { font-weight: 700; font-size: 13.5px; flex: 0 0 auto; }
+  .cl-group-hint {
+    font-size: 11px;
+    color: var(--quiet);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cl-group-count {
+    margin-left: auto;
+    font-size: 11.5px;
+    color: var(--quiet);
+    flex-shrink: 0;
+  }
+
+  .cl-item {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 0 8px;
+    align-items: start;
+    padding: 11px 12px 11px 9px;
+    border: 0;
+    border-top: 1px solid var(--card);
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cl-item:active { background: rgba(127, 127, 127, 0.10); }
+  .cl-item.tone-warn { border-left-color: var(--amber); }
+  .cl-item.tone-danger, .cl-item.tone-down { border-left-color: var(--red); }
+  .cl-item.tone-ok { border-left-color: var(--green); }
+
+  .cl-gate {
+    grid-row: span 3;
+    width: 24px; height: 24px;
+    margin: 1px auto 0;
+    border: 1.5px solid var(--faint);
+    border-radius: 7px;
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .cl-gate svg {
+    width: 14px; height: 14px;
+    stroke: var(--on-key);
+    stroke-width: 3;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .cl-item[aria-checked="true"] .cl-gate { background: var(--green); border-color: var(--green); }
+  .cl-item[aria-checked="true"] .cl-gate svg { opacity: 1; transform: scale(1); }
+  .cl-item[aria-checked="true"] .cl-item-title {
+    color: var(--quiet);
+    text-decoration: line-through;
+    text-decoration-color: var(--faint);
+  }
+  .cl-item-title {
+    grid-column: 2;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.42;
+    min-width: 0;
+  }
+  .cl-item-crit {
+    grid-column: 2;
+    justify-self: start;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--card);
+    border-radius: 6px;
+    padding: 2px 6px;
+    margin-top: 6px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .cl-item-why {
+    grid-column: 2;
+    font-size: 11.5px;
+    color: var(--quiet);
+    margin-top: 5px;
+    line-height: 1.45;
+  }
+
+  .cl-block {
+    background: var(--fill);
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .cl-block-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .cl-block-title span:last-child { font-size: 11.5px; color: var(--quiet); font-weight: 500; }
+  .cl-add-row { display: flex; gap: 7px; }
+  .cl-add-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 11px;
+    min-height: 44px;
+    outline: none;
+  }
+  .cl-add-row input:focus { border-color: var(--key); }
+  .cl-add-row button {
+    flex: 0 0 auto;
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    border-radius: 10px;
+    padding: 0 15px;
+    min-height: 44px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .cl-add-row button:active { transform: scale(0.97); }
+  .cl-custom-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .cl-custom-item {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--card);
+    cursor: pointer;
+  }
+  .cl-custom-item .cl-gate { grid-row: auto; width: 22px; height: 22px; margin: 0; }
+  .cl-custom-item .cl-gate svg { width: 12px; height: 12px; }
+  .cl-custom-item.done .cl-gate { background: var(--green); border-color: var(--green); }
+  .cl-custom-item.done .cl-gate svg { opacity: 1; transform: scale(1); }
+  .cl-custom-item.done .cl-custom-title { text-decoration: line-through; color: var(--quiet); }
+  .cl-custom-title { font-size: 13px; overflow-wrap: anywhere; }
+  .cl-custom-del {
+    border: 0;
+    background: transparent;
+    color: var(--faint);
+    font-size: 11.5px;
+    padding: 6px 7px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .cl-custom-del.armed { color: var(--on-key); background: var(--red); }
+  .cl-empty-note { font-size: 12px; color: var(--quiet); padding: 6px 0 0; }
+
+  .cl-memo-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cl-memo-head strong { font-size: 13.5px; }
+  .cl-saved { font-size: 11px; color: var(--quiet); }
+  .cl-saved.on { color: var(--green); }
+  #clMemo {
+    width: 100%;
+    min-height: 96px;
+    resize: vertical;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 10px 11px;
+    outline: none;
+  }
+  #clMemo:focus { border-color: var(--key); }
+  .cl-foot { font-size: 11px; color: var(--quiet); line-height: 1.5; margin: 10px 2px 0; }
+
+  .cl-if-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 10px;
+  }
+  .cl-if-bar b { color: var(--text); }
+  .cl-if-card {
+    background: var(--fill);
+    border-radius: 16px;
+    border-left: 3px solid var(--faint);
+    padding: 12px 13px;
+    margin-bottom: 10px;
+  }
+  .cl-if-card.fired { border-left-color: var(--red); }
+  .cl-if-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .cl-if-no {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--on-key);
+    background: var(--key);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+  .cl-if-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--quiet);
+  }
+  .cl-if-fire {
+    margin-left: auto;
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 7px 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .cl-if-fire.on { background: var(--red); color: var(--on-key); }
+  .cl-if-cond {
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+  }
+  .cl-if-row { display: grid; grid-template-columns: 40px 1fr; gap: 6px; padding: 3px 0; }
+  .cl-if-key {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    letter-spacing: 0.06em;
+    padding-top: 2px;
+  }
+  .cl-if-val { font-size: 12.5px; color: var(--quiet); line-height: 1.5; overflow-wrap: anywhere; }
+  .cl-if-row.act .cl-if-val { color: var(--text); font-weight: 500; }
+
+  .cl-sec { margin-bottom: 14px; }
+  .cl-sec-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    padding-left: 9px;
+    border-left: 3px solid var(--green);
+    line-height: 1.3;
+  }
+  .cl-sec .md-body { font-size: 13.5px; }
+  .cl-dash-note { font-size: 11px; color: var(--quiet); margin: 2px 0 8px; }
+  .cl-quote-grid { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  @media (min-width: 560px) {
+    .cl-quote-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .cl-quote {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 8px;
+    align-items: baseline;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--fill);
+  }
+  .cl-q-label { font-size: 12px; color: var(--quiet); min-width: 0; }
+  .cl-q-value { font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .cl-q-hint { grid-column: 1 / -1; font-size: 10.5px; color: var(--quiet); line-height: 1.4; }
+  .cl-notice {
+    background: var(--amber-soft);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
 </style>
 </head>
 <body>
@@ -515,7 +996,7 @@
 
   <nav class="tabs" id="channelTabs" aria-label="시황 채널"></nav>
 
-  <section class="card">
+  <section class="card" id="docCard">
     <div class="doc-head">
       <span class="doc-badge" id="docBadge">자체 검증</span>
       <button class="read-toggle" id="readToggleBtn" type="button">읽음으로 표시</button>
@@ -525,7 +1006,7 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="memoCard">
     <div class="memo-head">
       <strong>오늘 시황 한 줄 메모</strong>
       <span class="memo-status" id="memoStatus"></span>
@@ -533,6 +1014,78 @@
     <div class="memo-row">
       <input class="memo-input" id="memoInput" type="text" placeholder="오늘 판단이나 액션 포인트를 남겨두세요">
       <button class="save-btn" id="saveMemoBtn" type="button">저장</button>
+    </div>
+  </section>
+
+  <section class="card cl-panel" id="checklistPanel" hidden>
+    <div class="cl-head">
+      <div>
+        <div class="cl-title">투자 · 시황 체크리스트</div>
+        <div class="cl-sub" id="clBriefSub">불러오는 중...</div>
+      </div>
+      <div class="cl-date" id="clBriefDate">—</div>
+    </div>
+
+    <div class="cl-hero" id="clHero"></div>
+
+    <div class="cl-subtabs" role="tablist" aria-label="체크리스트 보기">
+      <button class="cl-subtab active" data-cltab="check" type="button" role="tab" aria-selected="true">✅ 관문 체크 <span id="clTabCheckN">0/0</span></button>
+      <button class="cl-subtab" data-cltab="if" type="button" role="tab" aria-selected="false">⚡ If-Then <span id="clTabIfN">0/0</span></button>
+      <button class="cl-subtab" data-cltab="data" type="button" role="tab" aria-selected="false">📊 지표 브리핑</button>
+    </div>
+
+    <div class="cl-pane" id="clPane-check" role="tabpanel">
+      <div class="cl-gauge-wrap">
+        <div class="cl-gauge">
+          <svg viewBox="0 0 200 116" aria-hidden="true">
+            <path d="M14 110 A86 86 0 0 1 186 110" fill="none" stroke="var(--fill)" stroke-width="12" stroke-linecap="round"/>
+            <path id="clGaugeArc" d="M14 110 A86 86 0 0 1 186 110" fill="none" stroke="var(--green)" stroke-width="12" stroke-linecap="round" stroke-dasharray="270.2" stroke-dashoffset="270.2"/>
+          </svg>
+          <div class="cl-gauge-face"><b id="clGaugePct">0</b><i>%</i></div>
+        </div>
+        <div class="cl-gauge-side">
+          <div class="cl-gauge-title">관문 통과율</div>
+          <div class="cl-gauge-count"><span id="clGaugeDone">0</span> / <span id="clGaugeTotal">0</span><span> 통과</span></div>
+          <div class="cl-gauge-pills" id="clGaugePills"></div>
+          <div class="cl-gauge-hint">탭할 때마다 이 브라우저에 자동 저장됩니다.</div>
+        </div>
+      </div>
+
+      <div id="clGroups"></div>
+
+      <div class="cl-block">
+        <div class="cl-block-title"><span>나만의 체크 항목</span><span id="clCustomCount"></span></div>
+        <div class="cl-add-row">
+          <input id="clCustomInput" type="text" placeholder="예: 주봉 20주선 회복 확인" maxlength="80" autocomplete="off">
+          <button id="clAddBtn" type="button">추가</button>
+        </div>
+        <ul class="cl-custom-list" id="clCustomList"></ul>
+        <div class="cl-empty-note" id="clCustomEmpty">내 기준을 한 줄로 더해 두면 매일 같은 자리에서 확인할 수 있어요.</div>
+      </div>
+
+      <div class="cl-block">
+        <div class="cl-memo-head">
+          <strong>오늘의 판단 메모</strong>
+          <span class="cl-saved" id="clMemoSaved">자동 저장</span>
+        </div>
+        <textarea id="clMemo" placeholder="오늘 판단과 근거를 한 줄씩&#10;예) LTH 원가 방어 확인 → 3회차는 12/18 결과까지 대기"></textarea>
+      </div>
+
+      <p class="cl-foot">체크는 판단 기록용입니다. 투자 결정과 책임은 본인에게 있습니다.</p>
+    </div>
+
+    <div class="cl-pane" id="clPane-if" role="tabpanel" hidden>
+      <div class="cl-if-bar">
+        <span>발동 <b id="clIfCount">0</b> / <span id="clIfTotal">0</span></span>
+        <span id="clIfSrc"></span>
+      </div>
+      <div id="clIfList"></div>
+      <p class="cl-foot">발동 체크를 누르면 해당 시나리오가 발동했다고 표시되며 이 브라우저에 저장됩니다.</p>
+    </div>
+
+    <div class="cl-pane" id="clPane-data" role="tabpanel" hidden>
+      <div id="clDataBody"></div>
+      <p class="cl-foot" id="clDataFoot"></p>
     </div>
   </section>
 </div>
@@ -797,7 +1350,40 @@
   let activeKey = "self";
   let stateSaveWarned = false;
 
+  // 체크리스트 · If-Then (기존 '투자 · 시황 체크리스트' 미니앱 통합)
+  const CHECKLIST_KEY = "checklist";
+  const CL_STATE_KEY = "market_briefing_checklist_v1";
+  let clData = null;
+  let clState = loadClState();
+  let clMemoTimer = null;
+
   const $ = (id) => document.getElementById(id);
+
+  function loadClState() {
+    try {
+      const raw = window.localStorage.getItem(CL_STATE_KEY);
+      const p = raw ? JSON.parse(raw) : null;
+      if (p && typeof p === "object") {
+        return {
+          checks: (p.checks && typeof p.checks === "object") ? p.checks : {},
+          ifFired: (p.ifFired && typeof p.ifFired === "object") ? p.ifFired : {},
+          custom: Array.isArray(p.custom) ? p.custom.filter(x => x && x.id && x.title) : [],
+          memo: typeof p.memo === "string" ? p.memo : "",
+          tab: (p.tab === "if" || p.tab === "data" || p.tab === "check") ? p.tab : "check"
+        };
+      }
+    } catch (e) {}
+    return { checks: {}, ifFired: {}, custom: [], memo: "", tab: "check" };
+  }
+
+  function saveClState() {
+    try {
+      window.localStorage.setItem(CL_STATE_KEY, JSON.stringify(clState));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
 
   function getDayState(dateStr) {
     const days = (appData.state && appData.state.days) || {};
@@ -878,6 +1464,10 @@
     }
 
     const channels = appData.channels || [];
+    const clTabHtml = `<button class="tab-btn tab-wide ${activeKey === CHECKLIST_KEY ? "active" : ""}" data-key="${CHECKLIST_KEY}" type="button" title="투자 · 시황 체크리스트 · If-Then">
+        <div class="tab-top"><span>체크리스트 · If-Then</span></div>
+        <div class="tab-desc">관문 체크 · If-Then 시나리오</div>
+      </button>`;
     $("channelTabs").innerHTML = channels.map(ch => {
       const isRead = (ds.read || []).includes(ch.key);
       const isActive = ch.key === activeKey;
@@ -885,7 +1475,7 @@
         <div class="tab-top"><span>${esc(ch.label)}</span><span class="tab-dot ${isRead ? "read" : ""}"></span></div>
         <div class="tab-desc">${esc(ch.desc)}</div>
       </button>`;
-    }).join("");
+    }).join("") + clTabHtml;
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -894,6 +1484,7 @@
         renderDoc();
       });
     });
+    if (clData) updateClCounts();
 
     $("memoInput").value = ds.note || "";
     $("memoStatus").textContent = "";
@@ -902,6 +1493,15 @@
 
   function renderDoc() {
     const cur = appData.current;
+    const isChecklist = activeKey === CHECKLIST_KEY;
+    $("docCard").hidden = isChecklist;
+    $("memoCard").hidden = isChecklist;
+    $("checklistPanel").hidden = !isChecklist;
+    $("bookmarkBtn").style.visibility = isChecklist ? "hidden" : "visible";
+    if (isChecklist) {
+      renderChecklist();
+      return;
+    }
     if (!cur) return;
     const ch = (appData.channels || []).find(c => c.key === activeKey) || { label: activeKey };
     $("docBadge").textContent = `${cur.date} · ${ch.label}`;
@@ -966,6 +1566,311 @@
     setTimeout(() => { $("memoStatus").textContent = ""; }, 1800);
   });
 
+  // ------------------------------------------------------------------
+  // 체크리스트 · If-Then 랜더링 / 상태
+  // ------------------------------------------------------------------
+  function clChecked(id) { return clState.checks[id] === true; }
+  function clSetChecked(id, on) {
+    if (on) clState.checks[id] = true;
+    else delete clState.checks[id];
+    saveClState();
+  }
+  function clItems() { return (clData && clData.checklist) || []; }
+  function clGroupsMeta() { return (clData && clData.groups) || []; }
+  function clScenarios() { return (clData && clData.scenarios) || []; }
+  function clCustom() { return clState.custom || []; }
+
+  function clItemHtml(it) {
+    const c = clChecked(it.id);
+    return `<button type="button" class="cl-item tone-${esc(it.tone || "none")}" data-cl-id="${esc(it.id)}" aria-checked="${c ? "true" : "false"}">
+      <span class="cl-gate" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+      <span class="cl-item-title">${esc(it.title)}</span>
+      <span class="cl-item-crit">${esc(it.criteria)}</span>
+      <span class="cl-item-why">${esc(it.why)}</span>
+    </button>`;
+  }
+
+  function renderChecklist() {
+    if (!clData) {
+      $("clBriefDate").textContent = "—";
+      $("clBriefSub").textContent = "체크리스트 데이터가 없어요.";
+      $("clHero").innerHTML = "";
+      $("clGroups").innerHTML = '<div class="cl-empty-note">data.json에 체크리스트 데이터가 없습니다. build_data.py를 다시 실행해 주세요.</div>';
+      return;
+    }
+    renderClHeader();
+    renderClSubtabs();
+    renderClGroups();
+    renderClCustom();
+    updateClCounts();
+    renderClScenarios();
+    renderClDataView();
+    renderClMemo();
+  }
+
+  function renderClHeader() {
+    const d = clData || {};
+    const b = d.brief || {};
+    $("clBriefDate").textContent = b.date || "—";
+    let sub = "기준일 브리핑";
+    if (b.asof) {
+      let asof = String(b.asof).split("(")[0].trim();
+      if (asof.length > 48) asof = asof.slice(0, 48) + "…";
+      sub += " · " + asof;
+    }
+    $("clBriefSub").textContent = sub;
+
+    const hero = d.hero || [];
+    $("clHero").innerHTML = hero.map(h => {
+      const tone = h.tone && h.tone !== "neutral" ? " tone-" + esc(h.tone) : "";
+      return `<div class="cl-hero-cell">
+        <div class="cl-hero-label">${esc(h.label)}</div>
+        <div class="cl-hero-val${tone}">${esc(h.value)}</div>
+        <div class="cl-hero-sub${tone}">${esc(h.sub || "")}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderClSubtabs() {
+    const tab = clState.tab || "check";
+    document.querySelectorAll(".cl-subtab").forEach(btn => {
+      const on = btn.dataset.cltab === tab;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    ["check", "if", "data"].forEach(name => {
+      const pane = $("clPane-" + name);
+      if (pane) pane.hidden = name !== tab;
+    });
+  }
+
+  function renderClGroups() {
+    const list = clItems();
+    if (clData.ok === false) {
+      $("clGroups").innerHTML = '<div class="cl-notice">체크리스트 데이터를 만들지 못했어요 (' + esc(clData.error || "unknown") + '). 브리핑 파일을 확인한 뒤 data.json을 다시 만들어 주세요.</div>';
+      return;
+    }
+    let html = "";
+    clGroupsMeta().forEach((g, gi) => {
+      const items = list.filter(it => it.group === g.key);
+      if (!items.length) return;
+      const done = items.filter(it => clChecked(it.id)).length;
+      html += `<div class="cl-group" data-clgroup="${esc(g.key)}">
+        <div class="cl-group-head">
+          <span class="cl-group-idx">${String(gi + 1).padStart(2, "0")}</span>
+          <span class="cl-group-name">${esc(g.name)}</span>
+          <span class="cl-group-hint">${esc(g.hint || "")}</span>
+          <span class="cl-group-count" data-clcount="${esc(g.key)}">${done}/${items.length}</span>
+        </div>
+        ${items.map(clItemHtml).join("")}
+      </div>`;
+    });
+    $("clGroups").innerHTML = html || '<div class="cl-empty-note">표시할 체크 항목이 없습니다.</div>';
+  }
+
+  function renderClCustom() {
+    const arr = clCustom();
+    $("clCustomList").innerHTML = arr.map(it => {
+      const checked = clChecked(it.id);
+      return `<li class="cl-custom-item${checked ? " done" : ""}" data-clcustom="${esc(it.id)}">
+        <span class="cl-gate" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        <span class="cl-custom-title">${esc(it.title)}</span>
+        <button type="button" class="cl-custom-del" data-clrole="del">삭제</button>
+      </li>`;
+    }).join("");
+    $("clCustomEmpty").style.display = arr.length ? "none" : "";
+    $("clCustomCount").textContent = arr.length ? arr.length + "개" : "";
+  }
+
+  function updateClCounts() {
+    const list = clItems();
+    const custom = clCustom();
+    const all = list.map(it => it.id).concat(custom.map(it => it.id));
+    const done = all.filter(id => clChecked(id)).length;
+    const total = all.length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+
+    $("clGaugePct").textContent = pct;
+    $("clGaugeDone").textContent = done;
+    $("clGaugeTotal").textContent = total;
+    const arc = $("clGaugeArc");
+    if (arc) {
+      arc.setAttribute("stroke-dashoffset", String(270.2 * (1 - pct / 100)));
+      arc.setAttribute("stroke", pct >= 75 ? "var(--green)" : (pct >= 40 ? "var(--amber)" : "var(--red)"));
+    }
+
+    $("clGaugePills").innerHTML = clGroupsMeta().map(g => {
+      const items = list.filter(it => it.group === g.key);
+      if (!items.length) return "";
+      const d = items.filter(it => clChecked(it.id)).length;
+      const short = (g.name || "").split(/[ ·]/)[0];
+      return `<span class="cl-pill">${esc(short)}<b>${d}/${items.length}</b></span>`;
+    }).join("") + (custom.length
+      ? `<span class="cl-pill">내 항목<b>${custom.filter(it => clChecked(it.id)).length}/${custom.length}</b></span>` : "");
+
+    clGroupsMeta().forEach(g => {
+      const el = document.querySelector('[data-clcount="' + g.key + '"]');
+      if (!el) return;
+      const items = list.filter(it => it.group === g.key);
+      const d = items.filter(it => clChecked(it.id)).length;
+      el.textContent = d + "/" + items.length;
+    });
+
+    $("clTabCheckN").textContent = done + "/" + total;
+    const desc = document.querySelector('.tab-btn[data-key="' + CHECKLIST_KEY + '"] .tab-desc');
+    if (desc) desc.textContent = `관문 ${done}/${total} · 시나리오 ${clScenarios().length}`;
+  }
+
+  function renderClScenarios() {
+    const list = clScenarios();
+    $("clIfTotal").textContent = list.length;
+    $("clIfSrc").textContent = clData.scenarios_source ? "기준 " + clData.scenarios_source : "";
+    $("clIfList").innerHTML = list.map((s, idx) => {
+      const on = clState.ifFired[String(idx)] === true;
+      return `<div class="cl-if-card${on ? " fired" : ""}" data-clif="${idx}">
+        <div class="cl-if-top">
+          <span class="cl-if-no">${String(idx + 1).padStart(2, "0")}</span>
+          <span class="cl-if-tag">IF / THEN</span>
+          <button type="button" class="cl-if-fire${on ? " on" : ""}" data-clrole="fire">${on ? "발동됨" : "발동 체크"}</button>
+        </div>
+        <div class="cl-if-cond">${esc(s.cond)}</div>
+        <div class="cl-if-row"><span class="cl-if-key">해석</span><span class="cl-if-val">${esc(s.read)}</span></div>
+        <div class="cl-if-row act"><span class="cl-if-key">대응</span><span class="cl-if-val">${esc(s.act)}</span></div>
+      </div>`;
+    }).join("") || '<div class="cl-empty-note">최신 브리핑에 If-Then 표가 없습니다.</div>';
+    updateClIfCount();
+  }
+
+  function updateClIfCount() {
+    const list = clScenarios();
+    let n = 0;
+    for (let i = 0; i < list.length; i++) if (clState.ifFired[String(i)] === true) n++;
+    $("clIfCount").textContent = n;
+    $("clTabIfN").textContent = n + "/" + list.length;
+  }
+
+  function renderClDataView() {
+    const d = clData || {};
+    const secs = (d.sections || []).filter(s => !/시나리오/.test(s.title || ""));
+    let html = "";
+    if (!secs.length) html += '<div class="cl-empty-note">브리핑 본문을 읽지 못했습니다.</div>';
+    secs.forEach(s => {
+      html += `<div class="cl-sec"><h3 class="cl-sec-title">${esc(s.title)}</h3><div class="md-body">${renderMarkdown(s.md)}</div></div>`;
+    });
+    const dash = d.dashboard;
+    if (dash && dash.rows && dash.rows.length) {
+      html += `<div class="cl-sec"><h3 class="cl-sec-title">대시보드 보완 지표</h3>
+        <div class="cl-dash-note">BTC 사이클 대시보드 · ${esc(dash.generated || "")}${dash.price_asof ? " · 가격 기준 " + esc(dash.price_asof) : ""}</div>
+        <div class="cl-quote-grid">${dash.rows.map(r => `<div class="cl-quote">
+          <span class="cl-q-label">${esc(r.title || r.key)}</span>
+          <span class="cl-q-value">${esc(r.value)}</span>
+          ${r.hint ? `<span class="cl-q-hint">${esc(r.hint)} · ${esc(r.as_of || "")}</span>` : ""}
+        </div>`).join("")}</div></div>`;
+    }
+    $("clDataBody").innerHTML = html;
+    $("clDataFoot").textContent = d.brief && d.brief.file
+      ? `원문: ${d.brief.file}${d.brief.asof ? " · " + d.brief.asof : ""}` : "";
+  }
+
+  function renderClMemo() {
+    const el = $("clMemo");
+    if (el && document.activeElement !== el) el.value = clState.memo || "";
+  }
+
+  function toggleClItem(id) {
+    const next = !clChecked(id);
+    clSetChecked(id, next);
+    const el = document.querySelector('.cl-item[data-cl-id="' + id + '"]');
+    if (el) el.setAttribute("aria-checked", next ? "true" : "false");
+    const ci = document.querySelector('.cl-custom-item[data-clcustom="' + id + '"]');
+    if (ci) ci.classList.toggle("done", next);
+    updateClCounts();
+  }
+
+  $("checklistPanel").addEventListener("click", (e) => {
+    const subtab = e.target.closest ? e.target.closest(".cl-subtab") : null;
+    if (subtab) {
+      clState.tab = subtab.dataset.cltab;
+      saveClState();
+      renderClSubtabs();
+      return;
+    }
+    const item = e.target.closest ? e.target.closest(".cl-item") : null;
+    if (item && item.dataset.clId) { toggleClItem(item.dataset.clId); return; }
+
+    const del = e.target.closest ? e.target.closest(".cl-custom-del") : null;
+    if (del) {
+      const row = del.closest(".cl-custom-item");
+      const id = row && row.dataset.clcustom;
+      if (!id) return;
+      if (del.classList.contains("armed")) {
+        clState.custom = clCustom().filter(x => x.id !== id);
+        delete clState.checks[id];
+        saveClState();
+        renderClCustom();
+        updateClCounts();
+      } else {
+        del.classList.add("armed");
+        del.textContent = "삭제?";
+        setTimeout(() => {
+          if (del.isConnected) { del.classList.remove("armed"); del.textContent = "삭제"; }
+        }, 3200);
+      }
+      return;
+    }
+    const crow = e.target.closest ? e.target.closest(".cl-custom-item") : null;
+    if (crow && crow.dataset.clcustom) { toggleClItem(crow.dataset.clcustom); return; }
+
+    const fire = e.target.closest ? e.target.closest('[data-clrole="fire"]') : null;
+    if (fire) {
+      const card = fire.closest(".cl-if-card");
+      if (!card) return;
+      const idx = card.dataset.clif;
+      const on = clState.ifFired[idx] === true;
+      if (on) delete clState.ifFired[idx]; else clState.ifFired[idx] = true;
+      saveClState();
+      card.classList.toggle("fired", !on);
+      fire.classList.toggle("on", !on);
+      fire.textContent = on ? "발동 체크" : "발동됨";
+      updateClIfCount();
+      return;
+    }
+  });
+
+  function addClCustom() {
+    const input = $("clCustomInput");
+    const text = (input.value || "").trim();
+    if (!text) { input.focus(); return; }
+    clState.custom.push({
+      id: "c" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36),
+      title: text.slice(0, 80)
+    });
+    saveClState();
+    input.value = "";
+    renderClCustom();
+    updateClCounts();
+    input.focus();
+  }
+  $("clAddBtn").addEventListener("click", addClCustom);
+  $("clCustomInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); addClCustom(); }
+  });
+
+  $("clMemo").addEventListener("input", (e) => {
+    const el = $("clMemoSaved");
+    el.textContent = "저장 중…";
+    el.classList.remove("on");
+    if (clMemoTimer) clearTimeout(clMemoTimer);
+    const val = e.target.value;
+    clMemoTimer = setTimeout(() => {
+      clState.memo = val;
+      saveClState();
+      el.textContent = "저장됨";
+      el.classList.add("on");
+      setTimeout(() => { el.classList.remove("on"); }, 1600);
+    }, 450);
+  });
+
   async function init() {
     appData.state = loadState();
     try {
@@ -975,6 +1880,8 @@
       appData.channels = data.channels || [];
       appData.dates = data.dates || [];
       appData.days = data.days || {};
+      clData = data.checklist || null;
+      clState = loadClState();
       appData.current = (data.current && appData.days[data.current.date]) || data.current || null;
       if (!appData.current && appData.dates.length) {
         appData.current = appData.days[appData.dates[0].date] || null;
