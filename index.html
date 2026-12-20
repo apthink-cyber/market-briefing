@@ -1614,8 +1614,8 @@
     $("clBriefDate").textContent = b.date || "—";
     let sub = "기준일 브리핑";
     if (b.asof) {
-      let asof = String(b.asof).split("(")[0].trim();
-      if (asof.length > 48) asof = asof.slice(0, 48) + "…";
+      let asof = String(b.asof).trim();
+      if (asof.length > 52) asof = asof.slice(0, 52) + "…";
       sub += " · " + asof;
     }
     $("clBriefSub").textContent = sub;
